@@ -1,4 +1,7 @@
 <script lang="ts">
+  import { Badge } from '$lib/components/ui/badge';
+  import { Button } from '$lib/components/ui/button';
+  import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '$lib/components/ui/card';
   import type { BillingPlan } from '$lib/types/enrichment';
   import type { PlanDefinition } from '$lib/config/pricing';
 
@@ -7,82 +10,54 @@
   export let billingMode: 'landing' | 'app' = 'landing';
 </script>
 
-<div class="pricing-grid">
+<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
   {#each plans as plan}
-    <article class:highlight={plan.highlight} class="panel pricing-card">
-      <div class="card-header">
-        <div>
-          <p class="eyebrow">{plan.name}</p>
-          <h3>{plan.priceLabel}</h3>
-        </div>
+    <Card
+      class={`flex h-full flex-col border-white/10 bg-white/6 shadow-[0_24px_90px_-48px_rgba(15,23,42,0.95)] backdrop-blur ${
+        plan.highlight ? 'border-primary/50 bg-primary/8 shadow-primary/10' : ''
+      }`}
+    >
+      <CardHeader class="gap-4">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-2">
+            <p class="eyebrow">{plan.name}</p>
+            <CardTitle class="text-3xl tracking-[-0.06em]">{plan.priceLabel}</CardTitle>
+          </div>
         {#if currentPlan === plan.id}
-          <span class="tag">Current plan</span>
+            <Badge variant="secondary" class="border-primary/20 bg-primary/15 text-primary">Current</Badge>
         {/if}
-      </div>
-      <p class="muted">{plan.blurb}</p>
-      <ul>
+        </div>
+        <CardDescription class="leading-6 text-muted-foreground">{plan.blurb}</CardDescription>
+      </CardHeader>
+      <CardContent class="flex-1">
+        <ul class="grid gap-3 text-sm leading-6 text-muted-foreground">
         <li>{plan.includedTransactions === 0 ? 'Custom volume' : `${plan.includedTransactions.toLocaleString()} included transactions`}</li>
         <li>{plan.overageLabel}</li>
         <li>{plan.seats}</li>
       </ul>
+      </CardContent>
+      <CardFooter class="mt-auto">
       {#if billingMode === 'landing'}
-        <a class:secondary={plan.id !== 'growth'} class="button" href={plan.id === 'enterprise' ? 'mailto:sales@transaction.finance' : '/login'}>{plan.id === 'enterprise' ? 'Contact sales' : 'Start now'}</a>
+          <Button
+            class="w-full"
+            href={plan.id === 'enterprise' ? 'mailto:sales@transaction.finance' : '/login'}
+            variant={plan.id === 'growth' ? 'default' : 'outline'}
+          >
+            {plan.id === 'enterprise' ? 'Contact sales' : 'Start now'}
+          </Button>
       {:else}
         {#if plan.id === 'enterprise'}
-          <a class="button secondary" href="mailto:sales@transaction.finance">Contact sales</a>
+            <Button class="w-full" href="mailto:sales@transaction.finance" variant="outline">Contact sales</Button>
         {:else}
-          <form action="/api/stripe/checkout" method="POST">
+            <form action="/api/stripe/checkout" method="POST" class="w-full">
             <input type="hidden" name="plan" value={plan.id} />
-            <button class:secondary={plan.id !== 'growth'} type="submit" disabled={plan.id === currentPlan || plan.id === 'sandbox'}>
+              <Button class="w-full" variant={plan.id === 'growth' ? 'default' : 'outline'} type="submit" disabled={plan.id === currentPlan || plan.id === 'sandbox'}>
               {plan.id === currentPlan ? 'Current plan' : plan.id === 'sandbox' ? 'Sandbox default' : 'Choose plan'}
-            </button>
+              </Button>
           </form>
         {/if}
       {/if}
-    </article>
+      </CardFooter>
+    </Card>
   {/each}
 </div>
-
-<style>
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-  }
-
-  .pricing-card {
-    padding: 1.4rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .pricing-card.highlight {
-    border-color: rgba(110, 231, 200, 0.44);
-    transform: translateY(-0.35rem);
-  }
-
-  .card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  h3,
-  p,
-  ul {
-    margin: 0;
-  }
-
-  h3 {
-    font-size: 2rem;
-  }
-
-  ul {
-    padding-left: 1.2rem;
-    color: var(--muted);
-    display: grid;
-    gap: 0.7rem;
-  }
-</style>

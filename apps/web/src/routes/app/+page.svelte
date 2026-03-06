@@ -1,20 +1,31 @@
 <script lang="ts">
   import MetricCard from '$lib/components/MetricCard.svelte';
+  import { Badge } from '$lib/components/ui/badge';
+  import { Button } from '$lib/components/ui/button';
+  import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '$lib/components/ui/card';
+  import * as Table from '$lib/components/ui/table';
 
   let { data } = $props();
+
+  const surfaceClass = 'border-white/10 bg-white/6 shadow-[0_24px_90px_-48px_rgba(15,23,42,0.95)] backdrop-blur';
 </script>
 
-<div class="grid page">
-  <section class="page-head">
-    <div>
+<section class="space-y-6">
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+    <div class="space-y-2">
       <p class="eyebrow">Overview</p>
-      <h1>{data.workspace.name}</h1>
-      <p class="muted">API-first workspace for enrichment, billing, members, and CSV validation.</p>
+      <h1 class="text-4xl tracking-[-0.06em] sm:text-5xl">{data.workspace.name}</h1>
+      <p class="max-w-3xl text-sm leading-7 text-muted-foreground sm:text-base">
+        API-first workspace for enrichment, billing, members, and CSV validation.
+      </p>
     </div>
-    <a class="button secondary" href={data.docsUrl} target="_blank" rel="noreferrer">Open docs</a>
-  </section>
 
-  <section class="grid metrics">
+    <Button href={data.docsUrl} target="_blank" rel="noreferrer" variant="outline" class="border-white/10 bg-white/5 hover:bg-white/10">
+      Open docs
+    </Button>
+  </div>
+
+  <section class="grid gap-4 md:grid-cols-3">
     <MetricCard label="Current plan" value={data.subscription?.plan ?? 'sandbox'} detail={data.usage.period_label} />
     <MetricCard
       label="Usage"
@@ -24,79 +35,50 @@
     <MetricCard label="Active API keys" value={String(data.apiKeyCount)} detail="Shared at the workspace level." />
   </section>
 
-  <section class="panel section">
-    <div class="section-head">
-      <div>
+  <Card class={surfaceClass}>
+    <CardHeader class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div class="space-y-2">
         <p class="eyebrow">Recent runs</p>
-        <h2>Latest ingestion history</h2>
+        <CardTitle class="text-2xl tracking-[-0.04em]">Latest ingestion history</CardTitle>
+        <CardDescription class="text-sm leading-6 text-muted-foreground">
+          API and CSV runs are persisted with row counts, status, and downstream enrichment history.
+        </CardDescription>
       </div>
-      <a class="button secondary" href="/app/runs">See all runs</a>
-    </div>
 
-    {#if data.recentRuns.length === 0}
-      <div class="empty-state">No enrichment runs yet. Start with a CSV upload or an API call.</div>
-    {:else}
-      <table class="table">
-        <thead>
-          <tr>
-            <th>Created</th>
-            <th>Source</th>
-            <th>Input rows</th>
-            <th>Success</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {#each data.recentRuns as run}
-            <tr>
-              <td>{new Date(run.created_at).toLocaleString()}</td>
-              <td>{run.source}</td>
-              <td>{run.input_count}</td>
-              <td>{run.success_count}</td>
-              <td><span class="tag">{run.status}</span></td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    {/if}
-  </section>
-</div>
+      <Button href="/app/runs" variant="outline" class="border-white/10 bg-white/5 hover:bg-white/10">
+        See all runs
+      </Button>
+    </CardHeader>
 
-<style>
-  .page {
-    gap: 1rem;
-  }
-
-  .page-head,
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    align-items: flex-start;
-  }
-
-  h1,
-  h2,
-  p {
-    margin: 0;
-  }
-
-  h1 {
-    font-size: clamp(2.1rem, 5vw, 3.2rem);
-  }
-
-  .metrics {
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  }
-
-  .section {
-    padding: 1.3rem;
-  }
-
-  @media (max-width: 720px) {
-    .page-head,
-    .section-head {
-      flex-direction: column;
-    }
-  }
-</style>
+    <CardContent>
+      {#if data.recentRuns.length === 0}
+        <div class="empty-state">No enrichment runs yet. Start with a CSV upload or an API call.</div>
+      {:else}
+        <Table.Root>
+          <Table.Header>
+            <Table.Row class="border-white/10 hover:bg-transparent">
+              <Table.Head>Created</Table.Head>
+              <Table.Head>Source</Table.Head>
+              <Table.Head>Input rows</Table.Head>
+              <Table.Head>Success</Table.Head>
+              <Table.Head>Status</Table.Head>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {#each data.recentRuns as run}
+              <Table.Row class="border-white/10">
+                <Table.Cell>{new Date(run.created_at).toLocaleString()}</Table.Cell>
+                <Table.Cell class="capitalize">{run.source}</Table.Cell>
+                <Table.Cell>{run.input_count}</Table.Cell>
+                <Table.Cell>{run.success_count}</Table.Cell>
+                <Table.Cell>
+                  <Badge variant="outline" class="border-primary/20 bg-primary/15 text-primary">{run.status}</Badge>
+                </Table.Cell>
+              </Table.Row>
+            {/each}
+          </Table.Body>
+        </Table.Root>
+      {/if}
+    </CardContent>
+  </Card>
+</section>

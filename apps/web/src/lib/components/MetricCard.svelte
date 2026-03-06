@@ -1,31 +1,17 @@
 <script lang="ts">
+  import { Card, CardContent, CardHeader, CardTitle } from '$lib/components/ui/card';
+
   export let label: string;
   export let value: string;
   export let detail = '';
 </script>
 
-<article class="panel metric-card">
-  <p class="eyebrow">{label}</p>
-  <strong>{value}</strong>
+<Card class="border-white/10 bg-white/6 shadow-[0_24px_80px_-36px_rgba(15,23,42,0.9)] backdrop-blur">
+  <CardHeader class="gap-3 pb-0">
+    <p class="eyebrow">{label}</p>
+    <CardTitle class="text-3xl font-semibold tracking-[-0.06em] sm:text-4xl">{value}</CardTitle>
+  </CardHeader>
   {#if detail}
-    <p class="muted">{detail}</p>
+    <CardContent class="pt-0 text-sm leading-6 text-muted-foreground">{detail}</CardContent>
   {/if}
-</article>
-
-<style>
-  .metric-card {
-    padding: 1.4rem;
-    min-height: 8rem;
-  }
-
-  strong {
-    display: block;
-    margin-top: 0.5rem;
-    font-size: clamp(2rem, 4vw, 2.8rem);
-    letter-spacing: -0.04em;
-  }
-
-  p {
-    margin: 0;
-  }
-</style>
+</Card>
