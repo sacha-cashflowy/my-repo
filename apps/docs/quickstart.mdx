@@ -1,0 +1,30 @@
+# Quickstart
+
+## 1. Create a workspace
+
+Sign in with Google or GitHub from the SaaS app and your first workspace is created automatically.
+
+## 2. Create an API key
+
+Open the **API keys** page and mint a workspace key. The secret is shown once.
+
+## 3. Call the enrichment endpoint
+
+```bash
+curl -X POST https://app.transaction.finance/api/v1/enrich \
+  -H "Authorization: Bearer tf_live_xxx" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [
+      {
+        "description": "UBER *TRIP HELP.UBER.COM",
+        "amount": -19.48,
+        "currency": "USD"
+      }
+    ]
+  }'
+```
+
+## 4. Inspect results
+
+The API echoes your input and adds `merchant_name`, `logo_url`, `category`, `subcategory`, `confidence`, `source`, and `status`.

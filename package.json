@@ -1,0 +1,12 @@
+{
+  "name": "transaction-finance",
+  "private": true,
+  "packageManager": "pnpm@10.29.3",
+  "scripts": {
+    "dev:web": "pnpm --filter web dev",
+    "dev:docs": "pnpm --filter docs dev",
+    "build": "pnpm -r build",
+    "check": "pnpm --filter web check",
+    "test": "pnpm --filter web test"
+  }
+}

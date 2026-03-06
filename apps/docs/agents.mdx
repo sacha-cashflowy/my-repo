@@ -1,0 +1,16 @@
+# Agent Examples
+
+This product is designed for both human developers and autonomous agents.
+
+## Common agent flow
+
+1. Read transaction rows from a source system.
+2. Batch them into synchronous enrichment calls.
+3. Persist the output fields alongside the raw transaction.
+4. Route `needs_review` rows to a human queue or retry flow.
+
+## Recommended usage
+
+- batch multiple rows into one call when latency allows
+- record the `confidence` and `source` fields for auditability
+- treat `uncategorized` and `needs_review` as review-required outcomes

@@ -1,0 +1,12 @@
+node_modules
+.DS_Store
+.env
+.env.*
+.svelte-kit
+.turbo
+coverage
+dist
+build
+.vercel
+.wrangler
+apps/docs/.mintlify

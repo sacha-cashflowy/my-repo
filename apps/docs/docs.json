@@ -1,0 +1,28 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "Transaction Finance",
+  "theme": "mint",
+  "colors": {
+    "primary": "#11b79a",
+    "light": "#6ee7c8",
+    "dark": "#0e1726"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting started",
+            "pages": ["index", "quickstart", "pricing"]
+          },
+          {
+            "group": "API",
+            "pages": ["api-reference", "csv-format", "taxonomy", "agents"]
+          }
+        ]
+      }
+    ]
+  }
+}

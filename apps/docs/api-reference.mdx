@@ -1,0 +1,53 @@
+# API Reference
+
+## `POST /api/v1/enrich`
+
+### Authentication
+
+Use a workspace API key in the `Authorization` header:
+
+```http
+Authorization: Bearer tf_live_xxx
+```
+
+### Request body
+
+```json
+{
+  "items": [
+    {
+      "description": "STARBUCKS 12345",
+      "amount": -6.45,
+      "currency": "USD",
+      "date": "2026-03-05",
+      "country": "US"
+    }
+  ]
+}
+```
+
+`description` is required. At least one of `amount` or `direction` must also be provided.
+
+### Response shape
+
+```json
+{
+  "results": [
+    {
+      "input": {
+        "description": "STARBUCKS 12345",
+        "amount": -6.45,
+        "currency": "USD"
+      },
+      "merchant_name": "Starbucks",
+      "logo_url": "https://img.logo.dev/starbucks.com?token=...",
+      "category": "food_drink",
+      "subcategory": "coffee",
+      "confidence": 0.96,
+      "source": "rule",
+      "status": "ok",
+      "error": null
+    }
+  ]
+}
+```
